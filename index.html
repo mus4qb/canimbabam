@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canım Babam</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f7f4eb; /* Sıcak minimal krem rengi */
+            color: #3e3a35;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Giriş Ekranı */
+        .cover-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #f7f4eb;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+            transition: opacity 1s ease, transform 1s ease;
+        }
+
+        .cover-screen.fade-out {
+            opacity: 0;
+            transform: translateY(-100vh);
+            pointer-events: none;
+        }
+
+        .click-btn {
+            background-color: #5c554a;
+            color: #f7f4eb;
+            border: none;
+            padding: 16px 40px;
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(92, 85, 74, 0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .click-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 25px rgba(92, 85, 74, 0.25);
+        }
+
+        /* Ana İçerik Alanı */
+        .content-container {
+            max-width: 650px;
+            width: 90%;
+            padding: 40px 20px;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1.5s ease 0.5s, transform 1.5s ease 0.5s;
+        }
+
+        .content-container.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .message-title {
+            font-size: 24px;
+            font-weight: 400;
+            line-height: 1.6;
+            margin-bottom: 50px;
+            color: #4a4339;
+            font-style: italic;
+            text-transform: uppercase;
+        }
+
+        /* Polaroid Fotoğraf Alanı */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 480px) {
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .photo-card {
+            background: #ffffff;
+            padding: 12px 12px 24px 12px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.06);
+            border-radius: 4px;
+            transform: rotate(var(--rotation));
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .photo-card:hover {
+            transform: scale(1.05) rotate(0deg) !important;
+            box-shadow: 0 12px 24px rgba(0,0,0,0.12);
+            z-index: 2;
+        }
+
+        /* Fotoğrafların boyutunu sabitleyen ve kırpan sihirli alan */
+        .photo-img {
+            width: 100%;
+            height: 200px; /* Sabit yükseklik vererek dikey/yatay karmaşasını çözüyoruz */
+            background-color: #ece9df;
+            border-radius: 2px;
+            object-fit: cover; /* Resmi sünündürmeden akıllıca sığdırır */
+            display: block;
+        }
+
+        .photo-caption {
+            margin-top: 12px;
+            font-size: 14px;
+            color: #70695d;
+            font-family: 'Georgia', serif;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="muzik.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="cover-screen" id="coverScreen">
+        <button class="click-btn" onclick="revealSurprise()">BURAYA TIKLA!</button>
+    </div>
+
+    <div class="content-container" id="contentContainer">
+        <h1 class="message-title">
+            "Bana hayatın anlamını öğreten, 'baba' kelimesinin sadece birkaç harf olmadığını anlamamı sağlayan sen, babam, babalar günün kutlu olsun!"
+        </h1>
+
+        <div class="gallery">
+            <div class="photo-card" style="--rotation: -2deg;">
+                <img class="photo-img" src="baba1.jpg" alt="Fotoğraf 1">
+                <div class="photo-caption">En Güzel Anılarımız</div>
+            </div>
+
+            <div class="photo-card" style="--rotation: 3deg;">
+                <img class="photo-img" src="baba2.jpg" alt="Fotoğraf 2">
+                <div class="photo-caption">Seninle Her Zaman</div>
+            </div>
+
+            <div class="photo-card" style="--rotation: -1deg;">
+                <img class="photo-img" src="baba3.jpg" alt="Fotoğraf 3">
+                <div class="photo-caption">İyi ki Varsın</div>
+            </div>
+
+            <div class="photo-card" style="--rotation: 2deg;">
+                <img class="photo-img" src="baba4.jpg" alt="Fotoğraf 4">
+                <div class="photo-caption">Canım Babam</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function revealSurprise() {
+            // Ekranı aç
+            document.getElementById('coverScreen').classList.add('fade-out');
+            document.getElementById('contentContainer').classList.add('show');
+
+            // Müziği oynatmayı dene
+            var music = document.getElementById('bgMusic');
+            if (music) {
+                music.play().catch(function(error) {
+                    console.log("Müzik tarayıcı korumasına takıldı ancak sayfa başarıyla açıldı.");
+                });
+            }
+        }
+    </script>
+</body>
+</html>
